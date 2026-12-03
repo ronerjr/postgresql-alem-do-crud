@@ -1,6 +1,6 @@
 # Capítulo 28 — Testar antes de confiar: ambientes efêmeros e capacity planning
 
-**Laboratório:** os laboratórios deste livro são exemplos de teste manual. Este capítulo mostra como transformá-los em testes automatizados.
+**Laboratório:** [`livro/labs/cap28-testes.sh`](../labs/cap28-testes.sh) (suíte de RLS, verificada no PostgreSQL 18)
 
 ## Problema
 
@@ -53,6 +53,15 @@ Antes de liberar uma mudança de banco, responda:
 - A métrica de sucesso foi definida?
 - O alerta existe?
 - O dono do componente sabe responder por ele?
+
+## Laboratório: uma suíte que pega regressão
+
+O [script](../labs/cap28-testes.sh) executa uma suíte de cinco afirmações sobre a política de RLS do capítulo 22. Ele roda duas vezes:
+
+1. **Cenário correto:** as cinco afirmações passam. Tenant 1 vê dois pedidos, tenant 2 vê um, sem contexto não se vê nada, e a inserção para outro tenant é bloqueada.
+2. **Regressão simulada:** depois do setup, a RLS é desligada, como se alguém tivesse feito um `ALTER` incorreto. A suíte falha na primeira afirmação de isolamento, com `FALHOU`.
+
+É esse o valor de um teste: ele não depende de alguém lembrar de olhar. Se a regra quebra, o script falha e o erro aparece antes do deploy. O mesmo raciocínio pegaria o erro do capítulo 10 original: uma política com `FOR INSERT, UPDATE` nem chega a ser criada, e o setup falha.
 
 ## Trade-offs
 

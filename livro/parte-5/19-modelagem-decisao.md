@@ -1,6 +1,6 @@
 # Capítulo 19 — Modelagem como decisão de produto
 
-**Laboratório:** não há laboratório próprio. Use as consultas do capítulo 15 para testar a forma escolhida.
+**Laboratório:** [`livro/labs/cap19-constraints.sql`](../labs/cap19-constraints.sql) (verificado no PostgreSQL 18)
 
 ## Problema
 
@@ -70,3 +70,12 @@ Toda decisão de modelo tem um custo de reversão (capítulo 27). Renomear uma c
 - Adicione `NOT NULL`, `CHECK` e chaves estrangeiras por padrão, e relaxe com justificativa.
 - Para cada desnormalização, registre quem mantém a cópia e como.
 - Escreva o custo de reversão junto com a decisão de modelo, em ADR (capítulo 25).
+
+## Laboratório: o que o banco recusa
+
+O [laboratório](../labs/cap19-constraints.sql) cria duas versões da mesma tabela de pedidos. Na primeira, sem restrições, o banco aceita um cliente inexistente, um status digitado errado, um valor negativo e um valor ausente. Na segunda, com `NOT NULL`, `CHECK` e chave estrangeira, cada um desses dados é recusado com uma mensagem específica.
+
+A terceira parte mostra uma regra que uma `CHECK` não alcança, porque ela enxerga só a linha nova: um pedido cancelado não pode voltar a `pago`. Para isso, usa-se um trigger, que tem acesso à linha antiga (`OLD`) e à nova (`NEW`).
+
+Resultado observado: as três primeiras restrições bloqueiam os dados inválidos, o trigger bloqueia a transição indevida, e o pedido continua `cancelado`.
+

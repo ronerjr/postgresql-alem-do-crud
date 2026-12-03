@@ -52,8 +52,10 @@ Os laboratórios foram executados contra PostgreSQL 18.6 (imagem `postgres:18`) 
 | 21 | cap21-expand-contract.sql | executado |
 | 22 | cap22-seguranca-rls.sql | executado |
 | 23 | cap23-capacidade.sql | executado |
+| 19 | cap19-constraints.sql | executado |
+| 28 | cap28-testes.sh | executado (suíte de RLS, com regressão simulada) |
 
-Os capítulos 19, 20, 24 a 28 são de texto e método, sem laboratório.
+Os capítulos 20, 24, 25, 26 e 27 são de texto e método, sem laboratório.
 
 ## Sumário
 
@@ -84,7 +86,7 @@ Os capítulos 19, 20, 24 a 28 são de texto e método, sem laboratório.
 - [18 — Extensões: ganhos, riscos e suporte em provedores](parte-4/18-extensoes-provedores.md)
 
 ### Parte V — Decisões
-- [19 — Modelagem como decisão de produto](parte-5/19-modelagem-decisao.md)
+- [19 — Modelagem como decisão de produto](parte-5/19-modelagem-decisao.md) (com laboratório de restrições)
 - [20 — Matriz de escolha: Postgres e alternativas](parte-5/20-matriz-escolha.md)
 - [21 — Migrações sem downtime: expand-contract](parte-5/21-migracoes-sem-downtime.md)
 - [22 — Segurança: roles, privilégios e RLS](parte-5/22-seguranca.md)
@@ -93,6 +95,6 @@ Os capítulos 19, 20, 24 a 28 são de texto e método, sem laboratório.
 - [25 — Governança, ADRs e RFCs](parte-5/25-governanca-adrs-rfcs.md)
 - [26 — Não faça ainda: o que evitar cedo demais](parte-5/26-nao-faca-ainda.md)
 - [27 — Custo de reversibilidade](parte-5/27-custo-reversibilidade.md)
-- [28 — Testar antes de confiar: ambientes efêmeros e capacity planning](parte-5/28-testar-antes-de-confiar.md)
+- [28 — Testar antes de confiar: ambientes efêmeros e capacity planning](parte-5/28-testar-antes-de-confiar.md) (com suíte de RLS)
 
-O guia de decisão original em [`../guia/`](../guia/README.md) continua como referência rápida. Os capítulos da Parte V o citam onde há correspondência, e ainda não foram reescritos dentro do livro.
+O guia de decisão original em [`../guia/`](../guia/README.md) continua como referência rápida. Os capítulos 26 a 28 foram reescritos a partir dele; os demais capítulos o citam onde há correspondência.
