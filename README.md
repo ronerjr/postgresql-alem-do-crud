@@ -19,13 +19,15 @@ Este material discute decisões de arquitetura essenciais: modelagem de dados or
 
 - 📄 **PDF completo no repositório:** [`docs/PostgreSQL_Alem_do_CRUD.pdf`](docs/PostgreSQL_Alem_do_CRUD.pdf)
 - 🚀 **Download direto na Release:** [v1.0 - PostgreSQL Além do CRUD](https://github.com/ronerjr/postgresql-alem-do-crud/releases/tag/v1.0)
+- 📖 **Versão em Markdown (um arquivo por capítulo):** [`guia/`](guia/README.md)
+- 🛠️ **Correções do PDF:** [`docs/ERRATA.md`](docs/ERRATA.md)
 
 ---
 
 ## 📚 Sumário do Guia
 
 <details open>
-<summary><strong>Expandir / Recolher Sumário Completo (32 Capítulos + Apêndices)</strong></summary>
+<summary><strong>Expandir / Recolher Sumário Completo (34 Capítulos + Apêndices)</strong></summary>
 
 ### Parte 1 — Pensar PostgreSQL além das tabelas
 - **1.** PostgreSQL não é apenas um banco relacional
@@ -45,38 +47,41 @@ Este material discute decisões de arquitetura essenciais: modelagem de dados or
 - **9.** Concorrência é um problema invisível até quebrar produção
 - **10.** Segurança não é apenas colocar senha no banco
 - **11.** Backup que nunca foi restaurado não é backup
+- **12.** Manutenção contínua: autovacuum, estatísticas e conexões
 
 ### Parte 5 — PostgreSQL preparado para o futuro
-- **12.** Extensões que desbloqueiam novos produtos
+- **13.** Extensões que desbloqueiam novos produtos
 
 ### Parte 6 — O mapa de decisões de arquitetura
-- **13.** Monólito modular vs. microserviços
-- **14.** Banco compartilhado vs. banco por serviço
-- **15.** Normalização vs. JSONB — matriz de decisão
-- **16.** Cache local vs. UNLOGGED vs. Redis
-- **17.** View vs. materialized view vs. tabela de leitura
-- **18.** Trigger vs. lógica na aplicação vs. fila assíncrona
-- **19.** Transação síncrona vs. processamento assíncrono
-- **20.** Consistência forte vs. consistência eventual
-- **21.** Particionamento vs. arquivamento vs. banco analítico
-- **22.** Full-Text Search vs. Elasticsearch/OpenSearch
-- **23.** RLS vs. filtro na aplicação vs. banco por tenant
-- **24.** UUID vs. BIGSERIAL
+- **14.** Monólito modular vs. microserviços
+- **15.** Banco compartilhado vs. banco por serviço
+- **16.** Normalização vs. JSONB — matriz de decisão
+- **17.** Cache local vs. UNLOGGED vs. Redis
+- **18.** View vs. materialized view vs. tabela de leitura
+- **19.** Trigger vs. lógica na aplicação vs. fila assíncrona
+- **20.** Transação síncrona vs. processamento assíncrono
+- **21.** Consistência forte vs. consistência eventual
+- **22.** Particionamento vs. arquivamento vs. banco analítico
+- **23.** Full-Text Search vs. Elasticsearch/OpenSearch
+- **24.** RLS vs. filtro na aplicação vs. banco por tenant
+- **25.** UUID vs. BIGSERIAL
+- **26.** Não faça ainda — o checklist do que evitar cedo demais
 
 ### Parte 7 — Decisões que sobrevivem à produção e ao time
-- **25.** Custo de reversibilidade: a pergunta antes de qualquer escolha
-- **26.** Expand-contract: migrando sem downtime
-- **27.** De sinal qualitativo a métrica: instrumentando o ponto de virada
-- **28.** O que muda em ambiente gerenciado
-- **29.** Custo é arquitetura: FinOps para decisões de banco
-- **30.** Quem é dono desse schema? Governança e ADRs
-- **31.** Testando antes de confiar: ambientes efêmeros e capacity planning
-- **32.** Da decisão à RFC: como influenciar o time
+- **27.** Custo de reversibilidade
+- **28.** Expand-contract: migrando sem downtime
+- **29.** De sinal qualitativo a métrica
+- **30.** O que muda em ambiente gerenciado
+- **31.** Custo é arquitetura: FinOps para decisões de banco
+- **32.** Governança e ADRs
+- **33.** Ambientes efêmeros e capacity planning
+- **34.** Da decisão à RFC
 
 ### Conteúdo Complementar & Apêndices
 - Checklist final — Antes de mudar a arquitetura
-- Certificações e trilhas de evolução (PostgreSQL/EDB, Cloud e SRE/Plataforma)
-- Matriz de evolução profissional e laboratórios recomendados
+- Apêndice A — Certificações e trilhas de evolução
+- Apêndice B — Recursos complementares (JOINs, comandos psql)
+- Apêndice C — Templates prontos (ADR, RFC, migration, infra)
 
 </details>
 

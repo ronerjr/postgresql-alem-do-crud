@@ -20,3 +20,9 @@ Registre a decisão tomada de forma objetiva.
 - Positivas:
 - Trade-offs aceitos:
 - Impactos em custo, performance, observabilidade e manutenção:
+
+## Métricas de sucesso
+Como saberemos se a decisão funcionou?
+
+## Revisão
+Quando esta decisão será reavaliada?

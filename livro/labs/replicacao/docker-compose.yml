@@ -1,0 +1,48 @@
+# Capítulo 8 — Replicação física (streaming) com primário e uma réplica.
+#   docker compose -f livro/labs/replicacao/docker-compose.yml up -d
+# Primário: localhost:5433 (usuário postgres, senha postgres)
+services:
+  primary:
+    image: postgres:18
+    container_name: alem-do-crud-primary
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: lab
+    ports:
+      - "5433:5432"
+    command:
+      - postgres
+      - -c
+      - wal_level=replica
+      - -c
+      - max_wal_senders=10
+      - -c
+      - hot_standby=on
+    volumes:
+      - ./init-primary:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d lab"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  standby:
+    image: postgres:18
+    container_name: alem-do-crud-standby
+    depends_on:
+      primary:
+        condition: service_healthy
+    user: postgres
+    environment:
+      PGPASSWORD: repl
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        PGDATA=/var/lib/postgresql/standby
+        if [ ! -s "$$PGDATA/PG_VERSION" ]; then
+          mkdir -p "$$PGDATA" && chmod 700 "$$PGDATA"
+          pg_basebackup -h primary -U repl -D "$$PGDATA" -R -X stream -P
+        fi
+        exec postgres -D "$$PGDATA" -c hot_standby=on
