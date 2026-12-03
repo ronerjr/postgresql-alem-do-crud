@@ -1,0 +1,45 @@
+# Capítulo 13 — Sharding com Citus: um coordenador e dois workers (PostgreSQL 18).
+#   docker compose -f livro/labs/citus/docker-compose.yml up -d
+#   docker compose -f livro/labs/citus/docker-compose.yml exec coordinator psql -U postgres -d postgres -f /lab/cap13-citus.sql
+services:
+  coordinator:
+    image: citusdata/citus:14.0
+    container_name: alem-do-crud-citus-coord
+    environment:
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5435:5432"
+    volumes:
+      - ./init:/docker-entrypoint-initdb.d:ro
+      - ../:/lab:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  worker1:
+    image: citusdata/citus:14.0
+    container_name: alem-do-crud-citus-w1
+    environment:
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - ./init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  worker2:
+    image: citusdata/citus:14.0
+    container_name: alem-do-crud-citus-w2
+    environment:
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - ./init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 10

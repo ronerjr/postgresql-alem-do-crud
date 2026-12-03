@@ -56,7 +56,7 @@ Execute [`cap16-busca-textual.sql`](../labs/cap16-busca-textual.sql) com 200 mil
 ## Trade-offs
 
 - **FTS nativo** é suficiente para catálogos e buscas de conteúdo com escala moderada, sem outra infraestrutura.
-- **Relevância sofisticada, facetas e agregações pesadas** pedem um motor dedicado (capítulo 23, Elasticsearch/OpenSearch).
+- **Relevância sofisticada, facetas e agregações pesadas** pedem um motor dedicado (capítulo 20, matriz de escolha).
 - **Trigramas** atendem substring e erros de digitação, mas o índice é grande para textos longos.
 - **Coluna gerada** duplica o conteúdo indexado em `tsvector`, com custo de espaço e de escrita.
 

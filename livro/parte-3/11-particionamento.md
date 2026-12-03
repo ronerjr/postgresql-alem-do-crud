@@ -83,4 +83,4 @@ Execute [`cap11-particionamento.sql`](../labs/cap11-particionamento.sql):
 - Particione quando houver **chave natural de consulta** (data, tenant) **e** necessidade de retenção em lote ou de manutenção por faixa.
 - Para retenção, `DETACH` + `DROP` é a forma correta. Nunca `DELETE` em massa.
 - Automatize a criação de partições futuras e monitore a partição default.
-- Se o volume exige, mas as consultas não têm chave de partição, avalie índices, sumarização ou banco analítico (capítulo 22).
+- Se o volume exige, mas as consultas não têm chave de partição, avalie índices, sumarização ou banco analítico (capítulo 20).

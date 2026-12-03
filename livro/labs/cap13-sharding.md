@@ -1,25 +1,18 @@
-# Laboratório do capítulo 13 — Sharding
+# Laboratório do capítulo 13 — Sharding com Citus
 
-Este capítulo não tem laboratório executável no contêiner padrão. Sharding exige pelo menos dois nós, e a extensão Citus tem imagem própria.
+**Arquivos:** [`citus/docker-compose.yml`](citus/docker-compose.yml) e [`cap13-citus.sql`](cap13-citus.sql)
 
-Para reproduzir localmente com Citus, use a imagem oficial de Citus compatível com o PostgreSQL 18 e a documentação do projeto para criar um coordenador e dois workers. Os passos de referência:
+Ambiente: um coordenador e dois workers, com `citusdata/citus:14.0` (PostgreSQL 18.1).
 
-```sql
--- No coordenador
-CREATE EXTENSION citus;
-SELECT citus_add_node('worker1', 5432);
-SELECT citus_add_node('worker2', 5432);
-
-CREATE TABLE pedidos (
-  tenant_id uuid NOT NULL,
-  id        bigint NOT NULL,
-  valor     numeric(10,2),
-  PRIMARY KEY (tenant_id, id)
-);
-SELECT create_distributed_table('pedidos', 'tenant_id');
-
--- Consulta de um tenant vai a um único nó
-EXPLAIN SELECT * FROM pedidos WHERE tenant_id = '11111111-1111-1111-1111-111111111111';
+```bash
+cd livro/labs
+docker compose -f citus/docker-compose.yml up -d
+docker compose -f citus/docker-compose.yml exec -T coordinator psql -U postgres -d postgres < cap13-citus.sql
+docker compose -f citus/docker-compose.yml down
 ```
 
-Status: **não executado nesta revisão**. Os comandos seguem a API do Citus, mas verifique a versão da extensão antes de usar.
+Resultados observados nesta revisão:
+
+- consulta com `tenant_id` fixo: `Task Count: 1`, indo a um único worker;
+- consulta sem a chave de distribuição: `Task Count: 32`;
+- shards distribuídos em 16 para cada worker.

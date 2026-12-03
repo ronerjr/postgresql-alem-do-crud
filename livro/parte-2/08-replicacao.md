@@ -45,7 +45,7 @@ Opções:
 - Usar `synchronous_commit = remote_apply` para as escritas que exigem leitura imediata, aceitando a latência.
 - Passar o LSN do commit para a aplicação e esperar a réplica chegar nele (`pg_wal_lsn_diff` ou `pg_last_wal_replay_lsn()`).
 
-Capítulo 21 trata o tema de consistência com mais detalhe.
+O capítulo 12 trata o tema de consistência de leitura com mais detalhe.
 
 ### Slots de replicação
 

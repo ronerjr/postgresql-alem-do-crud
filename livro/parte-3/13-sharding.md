@@ -1,6 +1,6 @@
 # Capítulo 13 — Sharding e alternativas
 
-**Laboratório:** [`livro/labs/cap13-sharding.md`](../labs/cap13-sharding.md) (roteiro de referência com Citus; não executado nesta revisão)
+**Laboratório:** [`livro/labs/cap13-citus.sql`](../labs/cap13-citus.sql) com o ambiente [`livro/labs/citus/`](../labs/citus/docker-compose.yml) (coordenador e dois workers, PostgreSQL 18, verificado)
 
 ## Problema
 
@@ -42,8 +42,8 @@ Antes de distribuir, considere, nesta ordem:
 1. **Otimizar consultas e índices** (capítulos 4 e 5).
 2. **Particionar** no mesmo nó (capítulo 11).
 3. **Réplicas de leitura** (capítulos 8 e 12).
-4. **Separar cargas**: mover relatórios para um banco analítico (capítulo 22).
-5. **Separar domínios por banco ou schema** (capítulo 15).
+4. **Separar cargas**: mover relatórios para um banco analítico (capítulo 20, matriz de escolha).
+5. **Separar domínios por banco ou schema** (ver [`guia/15-banco-compartilhado.md`](../../guia/15-banco-compartilhado.md)).
 6. **Sharding**, quando as anteriores não bastam.
 
 Cada passo custa menos do que o próximo, e o sharding é o mais caro de reverter (capítulo 27).
@@ -54,7 +54,7 @@ Alguns times fazem sharding na aplicação: um mapa de tenant para banco. Não h
 
 ## Laboratório
 
-O laboratório é um roteiro com Citus em [`cap13-sharding.md`](../labs/cap13-sharding.md). Ele não foi executado nesta revisão, e a API de Citus muda entre versões. Antes de usar, confirme a versão compatível com o PostgreSQL 18 na documentação do projeto.
+O laboratório usa Citus 14.0 sobre PostgreSQL 18.1. A API de Citus muda entre versões: confirme a versão antes de usar em produção.
 
 **Resultado esperado:** `EXPLAIN` de uma consulta filtrada pela chave de distribuição mostra um único nó (*Task Count: 1*). Sem a chave, aparecem todos os nós.
 

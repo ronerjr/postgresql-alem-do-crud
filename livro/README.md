@@ -27,13 +27,13 @@ Para rodar um laboratório, copie o conteúdo do arquivo indicado no capítulo (
 
 ## Status de verificação
 
-Os laboratórios foram executados contra PostgreSQL 18.6 (imagem `postgres:18`) quando indicado abaixo. Laboratórios não executados estão marcados como roteiro.
+Os laboratórios foram executados contra PostgreSQL 18.6 (imagem `postgres:18`) quando indicado abaixo. Os capítulos 2 e 3 precisam de duas sessões; os passos foram verificados com sessões scriptadas.
 
 | Capítulo | Laboratório | Status |
 |---|---|---|
 | 1 | cap01-processos.sql | executado |
-| 2 | cap02-mvcc.sql | write skew verificado com duas sessões |
-| 3 | cap03-locks.sql | roteiro com sessões manuais |
+| 2 | cap02-mvcc.sql | executado com duas sessões (visibilidade, snapshot e write skew) |
+| 3 | cap03-locks.sql | executado com duas sessões (espera, deadlock, SKIP LOCKED, DDL bloqueando SELECT) |
 | 4 | cap04-indices.sql | executado (1 milhão de linhas) |
 | 5 | cap05-planejador.sql | executado |
 | 6 | cap06-wal.sql | executado |
@@ -43,11 +43,11 @@ Os laboratórios foram executados contra PostgreSQL 18.6 (imagem `postgres:18`) 
 | 10 | cap10-conexoes.sql | executado (timeouts disparam) |
 | 11 | cap11-particionamento.sql | executado |
 | 12 | cap12-leitura-replica.sql | executado com primário e réplica |
-| 13 | cap13-sharding.md | roteiro, não executado |
+| 13 | cap13-citus.sql | executado (Citus 14.0 sobre PG 18.1, 1 coordenador e 2 workers) |
 | 14 | cap14-consistencia-servicos.sql | executado |
 | 15 | cap15-jsonb-arrays-ranges.sql | executado |
 | 16 | cap16-busca-textual.sql | executado |
-| 17 | cap17-vetor-geo-tempo.md | roteiro, não executado |
+| 17 | cap17-pgvector.sql e cap17-postgis.sql | executado (imagens pgvector:pg18 e postgis:18-3.6) |
 | 18 | cap18-verificar-extensoes.sql | executado |
 | 21 | cap21-expand-contract.sql | executado |
 | 22 | cap22-seguranca-rls.sql | executado |
@@ -74,13 +74,13 @@ Os capítulos 19, 20, 24 a 28 são de texto e método, sem laboratório.
 ### Parte III — Escala e distribuição
 - [11 — Particionamento](parte-3/11-particionamento.md)
 - [12 — Consistência de leitura com réplicas](parte-3/12-consistencia-leitura.md)
-- [13 — Sharding e alternativas](parte-3/13-sharding.md) (roteiro com Citus, não executado)
+- [13 — Sharding e alternativas](parte-3/13-sharding.md) (Citus, verificado)
 - [14 — Consistência entre serviços: outbox, idempotência e compensação](parte-3/14-consistencia-entre-servicos.md)
 
 ### Parte IV — Tipos e extensões especializadas
 - [15 — JSONB, arrays e ranges](parte-4/15-jsonb-arrays-ranges.md)
 - [16 — Busca textual: Full-Text Search e trigramas](parte-4/16-busca-textual.md)
-- [17 — Vetores, geoespacial e séries temporais](parte-4/17-vetor-geo-tempo.md) (roteiro com pgvector/PostGIS, não executado)
+- [17 — Vetores, geoespacial e séries temporais](parte-4/17-vetor-geo-tempo.md) (pgvector e PostGIS, verificados)
 - [18 — Extensões: ganhos, riscos e suporte em provedores](parte-4/18-extensoes-provedores.md)
 
 ### Parte V — Decisões

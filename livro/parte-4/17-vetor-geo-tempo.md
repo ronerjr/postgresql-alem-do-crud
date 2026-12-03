@@ -1,6 +1,6 @@
 # Capítulo 17 — Vetores, geoespacial e séries temporais
 
-**Laboratório:** [`livro/labs/cap17-vetor-geo-tempo.md`](../labs/cap17-vetor-geo-tempo.md) (exige imagens com pgvector ou PostGIS; roteiro não executado nesta revisão)
+**Laboratório:** [`cap17-pgvector.sql`](../labs/cap17-pgvector.sql) e [`cap17-postgis.sql`](../labs/cap17-postgis.sql), com o ambiente [`livro/labs/extensoes/`](../labs/extensoes/docker-compose.yml) (verificado)
 
 ## Problema
 
@@ -32,13 +32,13 @@ Séries temporais são inserções contínuas, consultas por intervalo e retenç
 
 - particionamento por tempo (capítulo 11), com `DETACH` e `DROP` para retenção;
 - BRIN em `criado_em` (capítulo 4), pequeno para dado correlacionado com o tempo;
-- agregações em materialized views ou tabelas de resumo (capítulo 21).
+- agregações em materialized views ou tabelas de resumo (ver [`guia/18-view-materialized.md`](../../guia/18-view-materialized.md)).
 
 Extensões como TimescaleDB adicionam compressão, agregações contínuas e políticas de retenção. Elas exigem avaliar licença e disponibilidade no provedor (capítulo 18).
 
 ## Laboratório
 
-O roteiro está em [`cap17-vetor-geo-tempo.md`](../labs/cap17-vetor-geo-tempo.md), com imagens específicas para pgvector e PostGIS. Ele não foi executado nesta revisão.
+O ambiente usa a imagem oficial `pgvector/pgvector:pg18` para vetores e `postgis/postgis:18-3.6` para geografia. Os dois foram executados nesta revisão.
 
 **Resultado esperado:** a busca vetorial com índice retorna os vizinhos mais próximos; `ST_DWithin` retorna só as lojas dentro do raio.
 
