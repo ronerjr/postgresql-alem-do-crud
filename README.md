@@ -17,10 +17,9 @@
 
 Este material discute decisões de arquitetura essenciais: modelagem de dados orientada ao domínio, escalabilidade, particionamento, replicação, observabilidade, migrações seguras e os trade-offs reais de operar PostgreSQL em produção em alta escala.
 
-- 📄 **PDF completo no repositório:** [`docs/PostgreSQL_Alem_do_CRUD.pdf`](docs/PostgreSQL_Alem_do_CRUD.pdf)
+- 📄 **PDF do livro:** [`docs/PostgreSQL_Alem_do_CRUD_Livro.pdf`](docs/PostgreSQL_Alem_do_CRUD_Livro.pdf)
 - 🚀 **Download direto na Release:** [v1.0 - PostgreSQL Além do CRUD](https://github.com/ronerjr/postgresql-alem-do-crud/releases/tag/v1.0)
 - 📖 **Versão em Markdown (um arquivo por capítulo):** [`guia/`](guia/README.md)
-- 🛠️ **Correções do PDF:** [`docs/ERRATA.md`](docs/ERRATA.md)
 
 ---
 

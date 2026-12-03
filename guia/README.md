@@ -1,6 +1,6 @@
 # PostgreSQL Além do CRUD — versão em Markdown
 
-Versão em Markdown do guia, um arquivo por capítulo, para leitura no GitHub e importação em agentes e ferramentas de RAG. O conteúdo é o mesmo do PDF em [`docs/`](../docs/PostgreSQL_Alem_do_CRUD.pdf), com as correções listadas em [`docs/ERRATA.md`](../docs/ERRATA.md).
+Versão em Markdown do guia, um arquivo por capítulo, para leitura no GitHub e importação em agentes e ferramentas de RAG. É o guia de decisão anterior ao livro. Para a versão atual, veja [`livro/`](../livro/README.md).
 
 Cada arquivo começa com um front matter (`titulo`, `parte`, `capitulo`, `status`). `status: completo` indica capítulo finalizado. `status: esboço` indica capítulo com conteúdo a expandir, marcado por um comentário HTML no fim do arquivo.
 
