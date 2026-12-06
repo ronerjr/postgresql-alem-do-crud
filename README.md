@@ -1,6 +1,10 @@
 # PostgreSQL Além do CRUD
 
-> Um guia de decisão de arquitetura para quem usa PostgreSQL em produção — não é sobre sintaxe, é sobre trade-offs.
+> Um livro sobre como o PostgreSQL funciona por dentro e como usar esse conhecimento para tomar decisões de arquitetura em produção — não é sobre sintaxe, é sobre trade-offs.
+
+<p align="center">
+  <img src="livro/assets/capa-artigo.png" alt="Capa de PostgreSQL Além do CRUD" width="480" />
+</p>
 
 <p align="left">
   <a href="https://github.com/ronerjr/postgresql-alem-do-crud/releases/latest"><img src="https://img.shields.io/github/v/release/ronerjr/postgresql-alem-do-crud?style=for-the-badge&logo=github&color=blue" alt="Release v1.0" /></a>
@@ -13,76 +17,67 @@
 
 ---
 
-## 🎯 Sobre o Guia
+## 🎯 Sobre o Livro
 
-Este material discute decisões de arquitetura essenciais: modelagem de dados orientada ao domínio, escalabilidade, particionamento, replicação, observabilidade, migrações seguras e os trade-offs reais de operar PostgreSQL em produção em alta escala.
+28 capítulos em 5 partes sobre confiabilidade, escala, extensões e decisões de arquitetura com PostgreSQL 18. Cada capítulo traz um **laboratório em SQL** reproduzível, com resultado esperado; os laboratórios foram executados para verificar os resultados.
 
+- 📖 **Índice completo e instruções dos laboratórios:** [`livro/README.md`](livro/README.md)
 - 📄 **PDF do livro:** [`docs/PostgreSQL_Alem_do_CRUD_Livro.pdf`](docs/PostgreSQL_Alem_do_CRUD_Livro.pdf)
 - 🚀 **Download direto na Release:** [v1.0 - PostgreSQL Além do CRUD](https://github.com/ronerjr/postgresql-alem-do-crud/releases/tag/v1.0)
-- 📖 **Versão em Markdown (um arquivo por capítulo):** [`guia/`](guia/README.md)
+- 📚 **Guia de decisão original (referência rápida):** [`guia/`](guia/README.md)
 
 ---
 
-## 📚 Sumário do Guia
+## 📚 Sumário do Livro
 
 <details open>
-<summary><strong>Expandir / Recolher Sumário Completo (34 Capítulos + Apêndices)</strong></summary>
+<summary><strong>Expandir / Recolher Sumário Completo (28 Capítulos)</strong></summary>
 
-### Parte 1 — Pensar PostgreSQL além das tabelas
-- **1.** PostgreSQL não é apenas um banco relacional
-- **2.** O modelo de dados é uma decisão de produto
+### Parte I — Como o PostgreSQL funciona por dentro
+- [01 — Processos, memória e armazenamento](livro/parte-1/01-processos-e-armazenamento.md)
+- [02 — MVCC, snapshots e níveis de isolamento](livro/parte-1/02-mvcc-isolamento.md)
+- [03 — Locks, deadlocks e concorrência](livro/parte-1/03-locks-concorrencia.md)
+- [04 — Índices por dentro](livro/parte-1/04-indices.md)
+- [05 — Planejador e executor](livro/parte-1/05-planejador.md)
 
-### Parte 2 — Menos infraestrutura, mais inteligência
-- **3.** Antes de adicionar Redis, veja se você realmente precisa dele
-- **4.** Busca inteligente sem Elasticsearch
-- **5.** SQL, NoSQL e vetor — mas não tudo ao mesmo tempo
+### Parte II — Confiabilidade e operação
+- [06 — WAL, checkpoints e durabilidade](livro/parte-2/06-wal-checkpoints.md)
+- [07 — Backup, PITR e restauração](livro/parte-2/07-backup-pitr.md)
+- [08 — Replicação física, lag e consistência de leitura](livro/parte-2/08-replicacao.md)
+- [09 — VACUUM, bloat e wraparound de XID](livro/parte-2/09-vacuum-bloat.md)
+- [10 — Conexões, pooling e timeouts](livro/parte-2/10-conexoes-pooling.md)
 
-### Parte 3 — Performance que não nasce de achismo
-- **6.** O índice certo acelera; o errado cobra juros
-- **7.** Pare de adivinhar: use EXPLAIN ANALYZE
-- **8.** Dados grandes não exigem banco novo, exigem estratégia
+### Parte III — Escala e distribuição
+- [11 — Particionamento](livro/parte-3/11-particionamento.md)
+- [12 — Consistência de leitura com réplicas](livro/parte-3/12-consistencia-leitura.md)
+- [13 — Sharding e alternativas (Citus)](livro/parte-3/13-sharding.md)
+- [14 — Consistência entre serviços: outbox, idempotência e compensação](livro/parte-3/14-consistencia-entre-servicos.md)
 
-### Parte 4 — Confiabilidade e segurança desde o início
-- **9.** Concorrência é um problema invisível até quebrar produção
-- **10.** Segurança não é apenas colocar senha no banco
-- **11.** Backup que nunca foi restaurado não é backup
-- **12.** Manutenção contínua: autovacuum, estatísticas e conexões
+### Parte IV — Tipos e extensões especializadas
+- [15 — JSONB, arrays e ranges](livro/parte-4/15-jsonb-arrays-ranges.md)
+- [16 — Busca textual: Full-Text Search e trigramas](livro/parte-4/16-busca-textual.md)
+- [17 — Vetores, geoespacial e séries temporais (pgvector e PostGIS)](livro/parte-4/17-vetor-geo-tempo.md)
+- [18 — Extensões: ganhos, riscos e suporte em provedores](livro/parte-4/18-extensoes-provedores.md)
 
-### Parte 5 — PostgreSQL preparado para o futuro
-- **13.** Extensões que desbloqueiam novos produtos
-
-### Parte 6 — O mapa de decisões de arquitetura
-- **14.** Monólito modular vs. microserviços
-- **15.** Banco compartilhado vs. banco por serviço
-- **16.** Normalização vs. JSONB — matriz de decisão
-- **17.** Cache local vs. UNLOGGED vs. Redis
-- **18.** View vs. materialized view vs. tabela de leitura
-- **19.** Trigger vs. lógica na aplicação vs. fila assíncrona
-- **20.** Transação síncrona vs. processamento assíncrono
-- **21.** Consistência forte vs. consistência eventual
-- **22.** Particionamento vs. arquivamento vs. banco analítico
-- **23.** Full-Text Search vs. Elasticsearch/OpenSearch
-- **24.** RLS vs. filtro na aplicação vs. banco por tenant
-- **25.** UUID vs. BIGSERIAL
-- **26.** Não faça ainda — o checklist do que evitar cedo demais
-
-### Parte 7 — Decisões que sobrevivem à produção e ao time
-- **27.** Custo de reversibilidade
-- **28.** Expand-contract: migrando sem downtime
-- **29.** De sinal qualitativo a métrica
-- **30.** O que muda em ambiente gerenciado
-- **31.** Custo é arquitetura: FinOps para decisões de banco
-- **32.** Governança e ADRs
-- **33.** Ambientes efêmeros e capacity planning
-- **34.** Da decisão à RFC
-
-### Conteúdo Complementar & Apêndices
-- Checklist final — Antes de mudar a arquitetura
-- Apêndice A — Certificações e trilhas de evolução
-- Apêndice B — Recursos complementares (JOINs, comandos psql)
-- Apêndice C — Templates prontos (ADR, RFC, migration, infra)
+### Parte V — Decisões
+- [19 — Modelagem como decisão de produto](livro/parte-5/19-modelagem-decisao.md)
+- [20 — Matriz de escolha: Postgres e alternativas](livro/parte-5/20-matriz-escolha.md)
+- [21 — Migrações sem downtime: expand-contract](livro/parte-5/21-migracoes-sem-downtime.md)
+- [22 — Segurança: roles, privilégios e RLS](livro/parte-5/22-seguranca.md)
+- [23 — Custo e capacity planning](livro/parte-5/23-custo-capacidade.md)
+- [24 — Gerenciado ou self-hosted](livro/parte-5/24-gerenciado-ou-self-hosted.md)
+- [25 — Governança, ADRs e RFCs](livro/parte-5/25-governanca-adrs-rfcs.md)
+- [26 — Não faça ainda: o que evitar cedo demais](livro/parte-5/26-nao-faca-ainda.md)
+- [27 — Custo de reversibilidade](livro/parte-5/27-custo-reversibilidade.md)
+- [28 — Testar antes de confiar: ambientes efêmeros e suíte de RLS](livro/parte-5/28-testar-antes-de-confiar.md)
 
 </details>
+
+---
+
+## 🧪 Laboratórios
+
+Os laboratórios usam Docker com PostgreSQL 18. Para rodar um deles, veja as instruções em [`livro/README.md`](livro/README.md#como-rodar-os-laboratórios). A tabela de status por capítulo está na mesma página.
 
 ---
 
@@ -109,4 +104,3 @@ Distribuído sob a licença [CC BY-NC-SA 4.0](LICENSE) (Creative Commons Atribui
 
 - 🌐 GitHub: [@ronerjr](https://github.com/ronerjr)
 - 💼 LinkedIn: [linkedin.com/in/ronerjr](https://linkedin.com/in/ronerjr)
-
